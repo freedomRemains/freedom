@@ -1,0 +1,40 @@
+// プラグイン設定
+plugins {
+
+    // Javaを使用するための設定
+    id 'java'
+}
+
+// 全プロジェクト横断設定
+allprojects {
+
+    // グループ及びバージョンの設定
+    group = 'com.freedom'
+    version = '1.0.0'
+
+    // リポジトリの設定
+    repositories {
+        mavenCentral()
+    }
+}
+
+// サブプロジェクトの設定
+subprojects {
+
+    // Javaを使用するための設定
+    apply plugin: 'java'
+
+    // Javaの設定
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+
+    // テストの設定
+    test {
+
+        // JUnitプラットロームを使用する
+        useJUnitPlatform()
+    }
+}
