@@ -1,0 +1,21 @@
+// プラグイン設定
+plugins {
+
+    // 本プロジェクトをJavaライブラリとするための設定
+    id 'java-library'
+}
+
+// グループ及びバージョンの設定
+group = 'com.freedom'
+version = '1.0.0'
+
+// Javaの設定
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+// 依存関係の設定
+dependencies {
+}

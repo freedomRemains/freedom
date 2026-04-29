@@ -1,0 +1,81 @@
+// プラグイン設定
+plugins {
+
+    // Javaを使用するための設定
+    id 'java'
+
+    // SpringBootを使用するための設定
+    id 'org.springframework.boot' version '4.0.5'
+
+    // 依存関係管理を使用するための設定
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+// グループ及びバージョンの設定
+group = 'com.freedom'
+version = '1.0.0'
+
+// Javaの設定
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+// リポジトリの設定
+repositories {
+    mavenCentral()
+}
+
+// 依存関係の設定
+dependencies {
+
+    // 共通ライブラリを使用するための設定
+    implementation project(":freedom-remainz")
+
+    // devtoolsを使用するための設定
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // h2を使用するための設定
+    implementation 'org.springframework.boot:spring-boot-h2console'
+    runtimeOnly 'com.h2database:h2'
+
+    // MySQLコネクタを使用するための設定
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // SpringBatchを使用するための設定
+    implementation 'org.springframework.boot:spring-boot-starter-batch'
+    testImplementation 'org.springframework.boot:spring-boot-starter-batch-test'
+
+    // JDBCを使用するための設定
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    testImplementation 'org.springframework.boot:spring-boot-starter-jdbc-test'
+
+    // SpringBatchJDBCを使用するための設定
+    implementation 'org.springframework.boot:spring-boot-starter-batch-jdbc'
+    testImplementation 'org.springframework.boot:spring-boot-starter-batch-jdbc-test'
+
+    // メールを使用するための設定
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+    testImplementation 'org.springframework.boot:spring-boot-starter-mail-test'
+
+    // validationを使用するための設定
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+
+    // JUnitを使用するための設定
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // lombokを使用するための設定
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+// テストの設定
+tasks.named('test') {
+
+    // JUnitプラットロームを使用する
+    useJUnitPlatform()
+}
